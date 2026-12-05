@@ -1,4 +1,4 @@
-import { getVideos, getVideoUrl, isValidVideo } from "../utils/video-gallery"
+import { getVideos, getVideoUrl, isValidVideo } from "../utils/video-gallery.js"
 
 const ITEMS_PER_PAGE = 12
 

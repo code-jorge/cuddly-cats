@@ -7,15 +7,26 @@ Generates cuddly cats using AI.
 ### How it works
 
 - It randomly picks 2 words from a list each day (using a random seed).
-- It uses the OpenAI API to generate the image of a cat based on the 2 words.
+- It uses the OpenAI API (`gpt-image-1`) to generate the image of a cat based on the 2 words.
 - If the user likes it, it can be saved to an S3 bucket.
 - All the saved images can be viewed in a gallery.
+- Previously generated cat videos can still be browsed in the video gallery. Video generation has been retired.
 
 ### Routes
 
-- `/` - Home page, where you can generate a cat
-- `/album` - Album page, where you can view all the saved images
+- `/` - Home page
+- `/generate-image` - Generate a cat image
+- `/gallery-images` - Browse all saved images
+- `/gallery-videos` - Browse all previously generated videos
 
+### Development
+
+Requires Node 22.12+ (Netlify builds use Node 24, set in `netlify.toml`).
+
+```sh
+npm install
+npm run dev
+```
 
 ### Environment vars required
 

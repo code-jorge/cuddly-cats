@@ -1,4 +1,4 @@
-import words from './words.json'
+import words from './words.json' with { type: 'json' }
 
 const randomIndex = (hash, offset, limit)=> {
   const base = Math.floor(Math.abs(Math.sin(hash + offset) * 10000))

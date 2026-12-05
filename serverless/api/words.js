@@ -1,4 +1,4 @@
-import { getWords } from '../utils/words'
+import { getWords } from '../utils/words.js'
 
 export default async ()=> {
   const tags = getWords(2)

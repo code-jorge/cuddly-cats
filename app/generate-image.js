@@ -5,7 +5,7 @@ const imageActionButtons = document.getElementById('buttons')
 const uploadButtonElement = document.getElementById('upload-button')
 const retryButtonElement = document.getElementById('retry-button')
 
-const MAX_ATTEMPTS = 15
+const MAX_ATTEMPTS = 36 // 36 × 5s = 3 minutes
 const INTERVAL = 5000
 
 const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms))  
@@ -60,31 +60,29 @@ document.addEventListener("DOMContentLoaded", async () => {
         throw new Error('Failed to start image generation')
       }
 
+      // Returns true once the image is ready; throws if generation failed.
+      // A 404 means the background function hasn't written a result yet.
       const pollForImage = async () => {
         const pollResponse = await fetch(`/api/get-image?id=${requestId}`)
-        if (pollResponse.ok) {
-          const data = await pollResponse.json()
-          if (data.content) {
-            // Image is ready
-            imageElement.src = `data:image/png;base64,${data.content}`
-            imageElement.dataset.requestId = requestId  // Store the request ID
-            hideElement(generateButtonElement)
-            showElement(imageElement)
-            showElement(imageActionButtons)
-            return true
-          }
-        }
-        return false
+        if (pollResponse.status === 404) return false
+        const data = await pollResponse.json()
+        if (data.error) throw new Error(data.error)
+        if (!data.content) return false
+        imageElement.src = `data:image/png;base64,${data.content}`
+        imageElement.dataset.requestId = requestId
+        hideElement(generateButtonElement)
+        showElement(imageElement)
+        showElement(imageActionButtons)
+        return true
       }
 
-      let attempts = 0;
-
-      // Poll every 5 seconds until image is ready or timeout
-      while (attempts < MAX_ATTEMPTS) {
+      // Poll until the image is ready, generation fails, or we time out
+      let imageReady = false
+      for (let attempt = 0; attempt < MAX_ATTEMPTS && !imageReady; attempt++) {
         await wait(INTERVAL)
-        const imageReady = await pollForImage()
-        if (imageReady) break
+        imageReady = await pollForImage()
       }
+      if (!imageReady) throw new Error("Timed out waiting for the cat image. Please try again.")
 
     } catch (error) {
       showError(error.message || "Failed to generate the cat image.")

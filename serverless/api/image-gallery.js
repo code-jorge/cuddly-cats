@@ -1,4 +1,4 @@
-import { getImages, getImageUrl, isValidImage } from "../utils/gallery"
+import { getImages, getImageUrl, isValidImage } from "../utils/gallery.js"
 
 const ITEMS_PER_PAGE = 60
 

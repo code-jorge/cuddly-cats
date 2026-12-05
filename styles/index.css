@@ -28,6 +28,10 @@ header h1 span {
   margin-bottom: 4rem;
 }
 
+.card-row > .card:only-child {
+  grid-column: 1 / -1;
+}
+
 .card {
   display: flex;
   flex-direction: column;

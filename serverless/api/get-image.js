@@ -1,16 +1,15 @@
-import { getStore } from "@netlify/blobs";
+import { getStore } from "@netlify/blobs"
+import { isValidRequestId } from '../utils/request-id.js'
 
 export default async (request) => {
   try {
-    const store = getStore("images");
-    const url = new URL(request.url);
-    const id = url.searchParams.get("id");
-    if (!id) return Response.json({ error: "Image ID is required" }, { status: 400 });
-    const data = await store.get(id);
-    if (!data) return Response.json({ error: "Image not found" }, { status: 404 });
-    const imageData = JSON.parse(data)
-    return Response.json(imageData);
+    const store = getStore("images")
+    const id = new URL(request.url).searchParams.get("id")
+    if (!isValidRequestId(id)) return Response.json({ error: "A valid image ID is required." }, { status: 400 })
+    const imageData = await store.get(id, { type: "json" })
+    if (!imageData) return Response.json({ pending: true }, { status: 404 })
+    return Response.json(imageData)
   } catch (error) {
-    return Response.json({ error: error.message }, { status: 500 });
+    return Response.json({ error: error.message }, { status: 500 })
   }
 }

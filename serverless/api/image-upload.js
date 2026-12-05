@@ -1,16 +1,17 @@
-import { getThumbnailName, resizeImage, uploadImage } from '../utils/upload'
+import { getThumbnailName, resizeImage, uploadImage } from '../utils/upload.js'
+import { isValidRequestId } from '../utils/request-id.js'
 import { getStore } from "@netlify/blobs"
 
 export default async (request) => {
   try {
     // Validate params
     const { id } = await request.json()
-    if (!id) return Response.json({ error: "Image ID is required." }, { status: 400 })
+    if (!isValidRequestId(id)) return Response.json({ error: "A valid image ID is required." }, { status: 400 })
     // Get image from blob storage
     const store = getStore("images")
-    const imageData = await store.get(id)
+    const imageData = await store.get(id, { type: "json" })
     if (!imageData) return Response.json({ error: "Image not found" }, { status: 404 })
-    const { content } = JSON.parse(imageData)
+    const { content } = imageData
     if (!content) return Response.json({ error: "Image content not found" }, { status: 404 })
     // Convert base64 to buffer
     const buffer = Buffer.from(content, 'base64')

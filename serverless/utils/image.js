@@ -1,4 +1,6 @@
-import { types, actions, locations } from './prompt'
+import prompt from './prompt.json' with { type: 'json' }
+
+const { types, actions, locations } = prompt
 
 const OPENAI_API_KEY = process.env.PROJECT_OPENAI_API_KEY
 const OPENAI_API_URL = 'https://api.openai.com/v1'
