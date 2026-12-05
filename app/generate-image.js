@@ -5,7 +5,7 @@ const imageActionButtons = document.getElementById('buttons')
 const uploadButtonElement = document.getElementById('upload-button')
 const retryButtonElement = document.getElementById('retry-button')
 
-const MAX_ATTEMPTS = 36 // 36 × 5s = 3 minutes
+const MAX_ATTEMPTS = 60 // 60 × 5s = 5 minutes (Sunburst can take up to ~2 min)
 const INTERVAL = 5000
 
 const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms))  

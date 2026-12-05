@@ -50,7 +50,7 @@ export const getImage = async (prompt)=> {
       'Authorization': `Bearer ${OPENAI_API_KEY}`
     },
     body: JSON.stringify({
-      model: "gpt-image-1",
+      model: "gpt-image-2.6-sunburst",
       prompt,
       n: 1,
       size: "1024x1024"
