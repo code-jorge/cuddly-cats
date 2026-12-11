@@ -32,8 +32,12 @@ npm run dev
 
 | Env var name                  | Description           |
 |-------------------------------|-----------------------|
-| PROJECT_OPENAI_API_KEY        | OpenAI API key        |
 | PROJECT_AWS_ACCESS_KEY_ID     | AWS access key ID     |
 | PROJECT_AWS_SECRET_ACCESS_KEY | AWS secret access key |
 | PROJECT_AWS_REGION            | AWS region            |
 | PROJECT_S3_BUCKET_NAME        | S3 bucket name        |
+
+Image generation goes through [Netlify AI Gateway](https://docs.netlify.com/build/ai-gateway/overview/),
+which injects `OPENAI_API_KEY` and `OPENAI_BASE_URL` into Functions automatically. Don't set
+either of those yourself at the project or team level, or the gateway won't inject them. The
+site needs at least one production deploy before the gateway is enabled.

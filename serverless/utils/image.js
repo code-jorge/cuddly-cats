@@ -2,8 +2,14 @@ import prompt from './prompt.json' with { type: 'json' }
 
 const { types, actions, locations } = prompt
 
-const OPENAI_API_KEY = process.env.PROJECT_OPENAI_API_KEY
-const OPENAI_API_URL = 'https://api.openai.com/v1'
+// Injected by Netlify AI Gateway into Functions (no /v1 suffix)
+const getGatewayConfig = () => {
+  const { OPENAI_API_KEY, OPENAI_BASE_URL } = process.env
+  if (!OPENAI_API_KEY || !OPENAI_BASE_URL) {
+    throw new Error('Netlify AI Gateway is not available: OPENAI_API_KEY/OPENAI_BASE_URL are not set')
+  }
+  return { apiKey: OPENAI_API_KEY, baseUrl: OPENAI_BASE_URL.replace(/\/$/, '') }
+}
 
 const getRandomBoolean = ()=> Math.random() < 0.5
 
@@ -43,11 +49,12 @@ export const getPrompt = (tags) => {
 }
 
 export const getImage = async (prompt)=> {
-  const response = await fetch(`${OPENAI_API_URL}/images/generations`, {
+  const { apiKey, baseUrl } = getGatewayConfig()
+  const response = await fetch(`${baseUrl}/v1/images/generations`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'Authorization': `Bearer ${OPENAI_API_KEY}`
+      'Authorization': `Bearer ${apiKey}`
     },
     body: JSON.stringify({
       model: "gpt-image-2.6-sunburst",
